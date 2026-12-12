@@ -7,14 +7,14 @@
 <meta name="description" content="CV of Joseph James: music and entertainment programming, artist management and private members' clubs. London and Athens, open to Dubai.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1A2130; --parchment:#F2ECDF; --paper:#FBF8F1; --gold:#A8812F; --mint:#8FBFAA;
   --muted:#5A6070; --rule:#D9D0BE; --bg:var(--parchment); --fg:var(--ink); --card:var(--paper);
   --accent:var(--gold); --btn-bg:var(--ink); --btn-fg:var(--parchment);
-  --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
-  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -36,8 +36,8 @@ a{color:inherit}
 
 /* Hero */
 header.hero{padding:3.5rem 0 2.25rem;border-bottom:1px solid var(--rule)}
-.places{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--muted);margin:0 0 .75rem}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,13vw,5.5rem);line-height:.92;letter-spacing:-.01em;margin:0}
+.places{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--muted);margin:0 0 .75rem}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,11.5vw,4.7rem);line-height:.98;letter-spacing:-.015em;margin:0}
 h1 span{display:block}
 .role{font-size:1.05rem;font-weight:500;margin:1.25rem 0 0;max-width:32rem}
 .tags{list-style:none;padding:0;margin:1rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
@@ -61,7 +61,7 @@ h1 span{display:block}
 
 .mail{margin-top:1rem;padding:1.25rem;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
 .mail[hidden]{display:none}
-.mail h2{font-size:1.4rem;margin:0 0 .25rem}
+.mail h2{font-size:1.32rem;margin:0 0 .25rem}
 .mail .hint{margin:0 0 1rem;color:var(--muted);font-size:.9rem}
 .field{display:block;margin:0 0 .85rem}
 .field span{display:block;font-size:.85rem;font-weight:600;margin-bottom:.3rem}
@@ -71,21 +71,40 @@ h1 span{display:block}
 .mail-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .addr{font-weight:600;word-break:break-all}
 
+.places-band{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem 1.5rem}
+.places-band > div{position:relative;padding-top:.8rem;min-width:0}
+.places-band > div::before{content:"";position:absolute;top:0;left:0;width:2rem;height:2px;background:var(--accent);
+  transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.places-band.in > div::before{transform:scaleX(1)}
+.places-band > div:nth-child(2)::before{transition-delay:.07s}
+.places-band > div:nth-child(3)::before{transition-delay:.14s}
+.places-band > div:nth-child(4)::before{transition-delay:.21s}
+.places-band > div:nth-child(5)::before{transition-delay:.28s}
+.places-band > div:nth-child(6)::before{transition-delay:.35s}
+.places-band h3{font-family:var(--serif);font-weight:600;font-size:1.25rem;margin:0;line-height:1.2}
+.places-band .yrs{display:block;font-size:.8rem;color:var(--accent);margin:.15rem 0 .35rem;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.places-band p{margin:0;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.zones{margin:1.6rem 0 0;padding-top:1rem;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+.zones strong{color:var(--fg);font-weight:600}
+@media (max-width:52rem){.places-band{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:30rem){.places-band{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.places-band > div::before{transform:scaleX(1);transition:none}}
+
 /* Proof */
 .proof{display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:center;padding:2rem 0;border-bottom:1px solid var(--rule)}
-.proof .fig{font-family:var(--serif);font-size:clamp(3.2rem,12vw,4.5rem);line-height:1;color:var(--accent);font-weight:500}
+.proof .fig{font-family:var(--serif);font-size:clamp(2.8rem,10.5vw,3.9rem);line-height:1;color:var(--accent);font-weight:500}
 .proof p{margin:0;max-width:26rem}
 
 /* Sections */
 section{padding:2.25rem 0;border-bottom:1px solid var(--rule)}
-h2{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.15;margin:0 0 1.1rem}
+h2{font-family:var(--serif);font-weight:600;font-size:1.72rem;line-height:1.15;margin:0 0 1.1rem}
 .lede p{margin:0 0 1rem;max-width:38rem}
 .lede p:last-child{margin-bottom:0}
 
 .job{padding:1.1rem 0 1.2rem;border-top:1px solid var(--rule)}
 .job:first-of-type{border-top:0;padding-top:0}
 .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem 1rem;align-items:baseline}
-.job h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin:0;line-height:1.25}
+.job h3{font-family:var(--serif);font-weight:600;font-size:1.26rem;margin:0;line-height:1.25}
 .when{font-size:.85rem;color:var(--muted);white-space:nowrap}
 .job .title{margin:.15rem 0 .5rem;font-weight:500;font-size:.95rem}
 .job .where{color:var(--muted);font-weight:400}
@@ -103,17 +122,17 @@ details.more[open] summary::before{content:"–"}
 .skills h3{font-size:.95rem;font-weight:600;margin:0 0 .15rem}
 .skills p{margin:0;color:var(--muted)}
 .traits{columns:2;column-gap:1.5rem;padding:0;margin:1.5rem 0 0;list-style:none}
-.traits li{break-inside:avoid;padding:.35rem 0;border-top:1px solid var(--rule);font-family:var(--serif);font-size:1.12rem}
+.traits li{break-inside:avoid;padding:.35rem 0;border-top:1px solid var(--rule);font-family:var(--serif);font-size:1.04rem}
 
 .edu p{margin:0 0 .65rem}
 .edu strong{font-weight:600}
 
-.stage{font-family:var(--serif);font-size:clamp(1.35rem,4.5vw,1.7rem);line-height:1.35;margin:0 0 1.2rem}
+.stage{font-family:var(--serif);font-size:clamp(1.25rem,4.2vw,1.55rem);line-height:1.35;margin:0 0 1.2rem}
 .stage em{color:var(--muted)}
 
 footer{padding:2.5rem 0 3.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:end}
 footer address{font-style:normal;line-height:1.9}
-.mark{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+.mark{font-family:var(--serif);font-size:1.5rem;font-weight:600}
 
 @media (max-width:30rem){
   .traits{columns:1}
@@ -189,6 +208,37 @@ footer address{font-style:normal;line-height:1.9}
   <p>Music and entertainment programmer with international experience across artist management at IMG Artists in New York, opera casting at Welsh National Opera, talent support at Sydney Opera House and the pre-opening of a Mayfair private members' club, backed by 11+ years in commercial partnerships, growth marketing and global events.</p>
   <p>Commercially accountable, with trusted relationships with C-suite leaders at FTSE 100 and Fortune 500 companies and with world-class artists and their managers. Brings the discretion and long-term relationship mindset that luxury clientele demands, and the ambition to build music offerings that are distinctive, member-led and accountable to the business.</p>
   <p>A classically trained singer and former sound engineer and music production project manager. Brings a performer's understanding of artist relations, riders and advancing, together with hands-on knowledge of sound, live production and how music shapes the atmosphere of a room.</p>
+</section>
+
+<section aria-labelledby="s-places">
+  <h2 id="s-places">Lived and worked in</h2>
+  <div class="places-band" id="places">
+    <div>
+      <h3>London</h3><span class="yrs">Base · 2011–present</span>
+      <p>Maison Estelle's Mayfair pre-opening. Base for JG Creative and my micro-ventures in flowers, DTC and print.</p>
+    </div>
+    <div>
+      <h3>Athens</h3><span class="yrs">2024–present</span>
+      <p>The Athens Collective, plus bilingual client work across food, hospitality and fitness.</p>
+    </div>
+    <div>
+      <h3>Sydney</h3><span class="yrs">2018</span>
+      <p>Sydney Opera House, supporting visiting and resident artists across a multi-venue operation.</p>
+    </div>
+    <div>
+      <h3>New York</h3><span class="yrs">2015–2018</span>
+      <p>IMG Artists — the diaries of 40 artists and managers, and the Tommy Hilfiger Fifth Avenue flagship.</p>
+    </div>
+    <div>
+      <h3>Cardiff</h3><span class="yrs">2015–2016</span>
+      <p>Welsh National Opera casting and international concert tour management; sound engineering and festival production at the Royal Welsh College of Music &amp; Drama, while performing as a classical and operatic soloist.</p>
+    </div>
+    <div>
+      <h3>Leipzig</h3><span class="yrs">Erasmus year</span>
+      <p>Hochschule für Musik und Theater. First experience of building a life in another language.</p>
+    </div>
+  </div>
+  <p class="zones"><strong>Comfortable across six time zones</strong> — PST, CST, EST, GMT, EET and JST — from artist logistics, touring and campaigns across EMEA, APAC and the Americas.</p>
 </section>
 
 <section aria-labelledby="s-exp">
@@ -367,6 +417,14 @@ document.getElementById("m-copy").addEventListener("click", async () => {
     mStatus.textContent = "Address selected. Copy it to your email app.";
   }
 });
+
+/* Places band reveal */
+(function(){
+  var el=document.getElementById("places"); if(!el) return;
+  if(!("IntersectionObserver" in window)){el.classList.add("in");return;}
+  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){io.disconnect();el.classList.add("in");}});},{threshold:.3});
+  io.observe(el);
+})();
 </script>
 </body>
 </html>
